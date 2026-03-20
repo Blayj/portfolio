@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Oliver Corkery — Web Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #141414;
+      --border: #222;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --text: #f5f5f5;
+      --muted: #888;
+      --green: #22c55e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+
+    /* Hero */
+    .hero {
+      padding: 80px 0 60px;
+      text-align: center;
+    }
+
+    .hero .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.2);
+      color: var(--green);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .badge .dot {
+      width: 8px; height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 .accent { color: var(--accent); }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 550px;
+      margin: 0 auto 32px;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover { border-color: #444; }
+
+    /* Services */
+    .section {
+      padding: 60px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .section h2 {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 40px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      transition: border-color 0.2s;
+    }
+
+    .service-card:hover { border-color: #333; }
+
+    .service-icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .service-card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .service-card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .service-price {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green);
+      background: rgba(34, 197, 94, 0.1);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* Process */
+    .process-steps {
+      display: grid;
+      gap: 24px;
+    }
+
+    .step {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--accent);
+    }
+
+    .step h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .step p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Proof */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .stat-block {
+      text-align: center;
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .stat-block .num {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-block .label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* CTA */
+    .cta-section {
+      text-align: center;
+      padding: 80px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .cta-section h2 {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+
+    .cta-section p {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 32px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 32px; }
+      .hero { padding: 60px 0 40px; }
+      .stats-row { grid-template-columns: 1fr; }
+      .section h2 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <section class="hero">
+      <div class="badge"><span class="dot"></span> Available for projects</div>
+      <h1>I build websites that <span class="accent">actually work.</span></h1>
+      <p>Fast, clean, modern websites for local businesses. No bloat, no BS — just a site that brings you customers.</p>
+      <div class="cta-group">
+        <a href="mailto:ogcorkery@gmail.com" class="btn btn-primary">Get a Free Quote →</a>
+        <a href="#services" class="btn btn-secondary">See Services</a>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="section-label">Services</div>
+      <h2>What I can do for you</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🚀</div>
+          <h3>New Website</h3>
+          <p>Modern, mobile-friendly site that makes your business look professional and drives customers.</p>
+          <span class="service-price">From $400</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🔧</div>
+          <h3>Website Redesign</h3>
+          <p>Your current site looking dated? I'll modernize it while keeping what works.</p>
+          <span class="service-price">From $250</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📱</div>
+          <h3>Mobile Fix</h3>
+          <p>Make your existing site look perfect on phones and tablets. Quick turnaround.</p>
+          <span class="service-price">From $150</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">⚡</div>
+          <h3>Speed & SEO</h3>
+          <p>Slow site killing your Google ranking? I'll fix load times and basic SEO.</p>
+          <span class="service-price">From $200</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🛒</div>
+          <h3>Online Store</h3>
+          <p>Shopify or custom e-commerce setup. Start selling online in days, not months.</p>
+          <span class="service-price">From $500</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🤖</div>
+          <h3>Automation</h3>
+          <p>Custom scripts, bots, and tools to save you hours of manual work every week.</p>
+          <span class="service-price">From $300</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">Process</div>
+      <h2>Dead simple. 3 steps.</h2>
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <h3>Tell me what you need</h3>
+            <p>Send me an email or message. I'll get back to you within a few hours with a free quote.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <h3>I build it fast</h3>
+            <p>Most projects done in 3-7 days. You'll see progress along the way and can request changes anytime.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <h3>You start getting customers</h3>
+            <p>Launch your new site and watch it work. I include 30 days of free support after delivery.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">Why me</div>
+      <h2>No agencies. No delays. Just results.</h2>
+      <div class="stats-row">
+        <div class="stat-block">
+          <div class="num">48h</div>
+          <div class="label">Average response time</div>
+        </div>
+        <div class="stat-block">
+          <div class="num">7d</div>
+          <div class="label">Average delivery</div>
+        </div>
+        <div class="stat-block">
+          <div class="num">100%</div>
+          <div class="label">Satisfaction guarantee</div>
+        </div>
+      </div>
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-num">→</div>
+          <div>
+            <h3>I'm local to Victoria, BC</h3>
+            <p>I understand local businesses and what your customers are looking for.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">→</div>
+          <div>
+            <h3>You pay for results, not hours</h3>
+            <p>Flat-rate pricing. No surprise invoices. You know the cost before we start.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">→</div>
+          <div>
+            <h3>Modern tech, not WordPress templates</h3>
+            <p>Clean code that loads fast and ranks well on Google. No cookie-cutter themes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <h2>Ready to upgrade your online presence?</h2>
+      <p>Email me and I'll send you a free quote within 24 hours. No commitment.</p>
+      <a href="mailto:ogcorkery@gmail.com" class="btn btn-primary">ogcorkery@gmail.com →</a>
+    </section>
+
+    <footer>
+      <p>© 2026 Oliver Corkery · Victoria, BC · <a href="mailto:ogcorkery@gmail.com" style="color:var(--accent);text-decoration:none;">ogcorkery@gmail.com</a></p>
+    </footer>
+  </div>
+
+</body>
+</html>
